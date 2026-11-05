@@ -1,0 +1,20 @@
+{
+  "name": "prospect-scout",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  // Mondays at 07:00 UTC. Cloudflare runs this for up to 15 minutes.
+  "triggers": { "crons": ["0 7 * * 1"] },
+  "observability": { "enabled": true },
+  // Create the store with: npx wrangler kv namespace create prospect-scout
+  "kv_namespaces": [{ "binding": "SCOUT", "id": "PASTE_THE_ID_HERE" }],
+  "vars": {
+    "NOTIFY_EMAIL": "you@yourdomain.co.uk",
+    "FROM_EMAIL": "Prospect Scout <scout@yourdomain.co.uk>",
+    "CRM_URL": "",
+    "PUBLIC_URL": "https://prospect-scout.YOUR-NAME.workers.dev",
+    "MODEL": "anthropic/claude-haiku-5.5"
+  }
+  // Secrets are added by hand on Cloudflare: Settings, Variables and Secrets, Add, Secret, Deploy.
+  // Names: OPENROUTER_API_KEY, PAGESPEED_API_KEY, APOLLO_API_KEY, RESEND_API_KEY, CRM_TOKEN, RUN_TOKEN
+}
